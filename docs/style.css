@@ -42,8 +42,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Box art as a page backdrop. The source is only 500px wide, so it is
-   blurred and darkened; the blur hides the low resolution at any size. */
+/* In-game title screen (1280x960, 5x pixel scale) as a page backdrop,
+   softly blurred and darkened so the text on top stays readable. */
 body::before,
 body::after {
   content: "";
@@ -54,9 +54,10 @@ body::after {
 
 body::before {
   inset: -60px;
-  background: url("img/boxart.jpg") center 30% / cover no-repeat;
-  filter: blur(26px) saturate(1.15);
-  opacity: 0.55;
+  background: url("img/title_screen.png") center 35% / cover no-repeat;
+  image-rendering: pixelated;
+  filter: blur(6px) saturate(1.1);
+  opacity: 0.6;
 }
 
 body::after {
@@ -306,13 +307,14 @@ a:hover {
 
 .hero-art {
   margin: 0;
-  width: min(100%, 280px);
+  width: min(100%, 420px);
 }
 
 .hero-art img {
   display: block;
   width: 100%;
   height: auto;
+  image-rendering: pixelated;
   border-radius: 14px;
   border: 1px solid rgba(227, 180, 92, 0.3);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(227, 180, 92, 0.06);
@@ -320,7 +322,7 @@ a:hover {
 
 @media (min-width: 900px) {
   .hero-split {
-    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-columns: minmax(0, 1fr) 400px;
     align-items: center;
     text-align: left;
     gap: 56px;
@@ -335,7 +337,7 @@ a:hover {
   }
 
   .hero-art {
-    width: 340px;
+    width: 400px;
     transform: rotate(2deg);
   }
 }
