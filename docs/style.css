@@ -586,6 +586,12 @@ a:hover {
   flex-wrap: wrap;
 }
 
+.embed-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .embed-head h1 {
   font-size: 1.5rem;
   font-weight: 600;
